@@ -53,7 +53,7 @@ flowchart LR
 
 São três partes: o app (React Native com Expo SDK 57), a API agregadora (Node.js 24 com Fastify 5) e o banco (PostgreSQL com PostGIS), todas em TypeScript. O contrato entre app e API é um pacote de schemas Zod, `packages/contracts`, que valida as entradas da API, as respostas das fontes e as respostas recebidas pelo app.
 
-A cada briefing, a API consulta as fontes em paralelo, com tempo limite de 3 s por fonte e prazo global de 4 s. Cada fonte tem cache com TTL próprio e um circuit breaker que abre após 3 falhas seguidas e fica aberto por 60 s. Veredito, confiança e janela saem de funções puras (regras RN01 a RN09), testadas sem rede. O risco de alagamento vem de uma consulta espacial (`ST_DWithin`) entre a geometria do trajeto e 292 ocorrências do GeoSampa, num raio de 300 m.
+A cada briefing, a API consulta as fontes em paralelo, com tempo limite de 3 s por fonte e prazo global de 4 s. Cada fonte tem cache com TTL próprio e um circuit breaker que abre após 3 falhas seguidas e fica aberto por 60 s. Veredito, confiança e janela saem de funções puras (regras RN01 a RN09), testadas sem rede. O risco de alagamento vem de uma consulta espacial (`ST_DWithin`) entre a geometria do trajeto e as ocorrências de alagamento importadas do GeoSampa, num raio de 300 m.
 
 O backend roda em Docker no PC e o celular o acessa pela rede Wi-Fi local. Os componentes, o fluxo de um briefing e a tabela de TTL e limites por fonte estão em [docs/architecture.md](docs/architecture.md). As 19 decisões de arquitetura estão em [docs/decisions/](docs/decisions/README.md).
 
