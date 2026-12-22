@@ -102,7 +102,7 @@ Amostra completa em `fixture.json` (coleta real das 08:09:42).
 
 ## 8. Parecer go/no-go do RF21
 
-**Recomendação: GO PARCIAL — apenas Metrô (linhas 1, 2, 3, 15); NO-GO para CPTM (10, 11, 12, 13).** A decisão final é do grupo.
+**Recomendação: GO PARCIAL — apenas Metrô (linhas 1, 2, 3, 15); NO-GO para CPTM (10, 11, 12, 13).** A decisão final é tomada fora deste spike.
 
 Justificativa:
 - [FATO] O Metrô publica o status no HTML renderizado no servidor (`direto-metro.php?embed=1`), o robots.txt permite a consulta, não houve proteção anti-bot e as 4 linhas exigidas estão presentes com carimbo de atualização.
@@ -113,7 +113,7 @@ Justificativa:
   3. as linhas CPTM aparecem como "sem dados (fonte não disponível)" ou são omitidas;
   4. o app exibe "Fonte: Direto do Metrô (metro.sp.gov.br)" e o horário de atualização da própria fonte;
   5. a limitação fica registrada na documentação (escopo reduzido do RF21).
-- Alternativa conservadora: se o grupo preferir não depender de HTML sem contrato nem termos, **NO-GO total** e RF21 vira "trabalho futuro". O custo de desistir é baixo, porque o requisito é opcional.
+- Alternativa conservadora: se a preferência for não depender de HTML sem contrato nem termos, **NO-GO total** e RF21 vira "trabalho futuro". O custo de desistir é baixo, porque o requisito é opcional.
 
 ## 9. Arquivos
 

@@ -83,7 +83,7 @@ export const ALERTAS: AlertaConteudo[] = [
     resumo: 'Amarelo: perigo potencial · Laranja: perigo · Vermelho: grande perigo.',
     detalhes: [
       'O INMET publica avisos meteorológicos por cor: amarelo (perigo potencial — fique atento), laranja (perigo — evite exposição ao risco) e vermelho (grande perigo — risco à vida; siga as orientações da Defesa Civil).',
-      'Estes avisos não entram no briefing; acompanhe-os nos canais oficiais em dias de tempo severo.', // conferir com o grupo se os avisos entram numa fase futura
+      'Estes avisos não entram no briefing; acompanhe-os nos canais oficiais em dias de tempo severo.', // pendente: avaliar se os avisos entram numa fase futura
     ],
     fonte: 'INMET · Defesa Civil SP',
     regras: [],

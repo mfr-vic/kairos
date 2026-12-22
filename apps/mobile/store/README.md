@@ -6,7 +6,7 @@
 | `feature-graphic.png` | Gráfico de recursos 1024×500 (PNG 24 bits, sem alfa) | Pronto |
 | `icon-512.png` | Ícone de alta resolução 512×512 (sandália alada, verde e ouro) | Pronto (PNG RGB; se o Console exigir 32 bits com alfa, reexporte) |
 
-Marca (14/10/2026): sandália alada (talária de Hermes), vetorizada da arte do grupo. Fonte única:
+Marca (14/10/2026): sandália alada (talária de Hermes), vetorizada da arte do projeto. Fonte única:
 `../assets/brand/sandalia-alada.svg`. Todas as imagens (ícone, ícone adaptativo do Android, monocromático,
 splash, favicon, `icon-512.png`, `feature-graphic.png` e a variante secundária
 `../assets/brand/icone-secundario-1024.png`) saem de:
@@ -29,9 +29,9 @@ Chrome headless ignora caminho relativo).
    "Usar minha localização".
 3. Questionário de classificação de conteúdo, público-alvo e "Segurança dos dados" no Play Console.
 4. Conta de desenvolvedor Google Play (taxa única) — fora do escopo "sem cartão" do projeto;
-   decisão do grupo.
+   decisão em aberto.
 5. API acessível pela internet: o perfil `production` herda `EXPO_PUBLIC_API_URL` do `preview`
    (IP da rede local), que não funciona fora de casa.
 6. ARTESP em uso desde 13/10/2026 (linhas 4–9): a licença é CC BY-NC 4.0 (atribuição obrigatória, uso
    NÃO comercial). A ficha já credita a fonte; publicar na loja só faz sentido com o app gratuito e sem
-   anúncios — decisão do grupo antes de qualquer envio.
+   anúncios. Essa decisão vem antes de qualquer envio.

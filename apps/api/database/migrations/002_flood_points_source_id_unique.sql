@@ -1,4 +1,4 @@
--- 002 — UNIQUE(source_id) em flood_points (recomendação do spike T07, aceita pelo grupo).
+-- 002 — UNIQUE(source_id) em flood_points (recomendação do spike T07, adotada no projeto).
 -- Permite o upsert por source_id na importação GeoSampa (ON CONFLICT (source_id)).
 -- Idempotente: só cria a restrição se ela ainda não existir.
 -- Observação: falha se já houver source_id duplicado; nesse caso, limpe as duplicatas antes.

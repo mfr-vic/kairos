@@ -1,5 +1,5 @@
 // Botão do design system (padrões do shadcn/ui — variante × tamanho, estados desabilitado /
-// processando / pressionado, foco acessível — dentro do nosso tema, sem segundo sistema de
+// processando / pressionado, foco acessível — dentro do tema do app, sem segundo sistema de
 // estilo). Retorno no press-in: escala 0,97 + fundo mais escuro em 120 ms (transição CSS do
 // Reanimated, sem worklet). Com movimento reduzido, só o fundo muda (sem escala).
 // Toque protegido (useToqueProtegido): ignora repetições, mostra "processando" enquanto a

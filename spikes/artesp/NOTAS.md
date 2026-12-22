@@ -1,6 +1,6 @@
 # Spike T05 — ARTESP API Trilhos
 
-Executado em 13/10/2026, 15:04 (horário de SP), com a chave do grupo no `.env` da raiz.
+Executado em 13/10/2026, 15:04 (horário de SP), com a chave do projeto no `.env` da raiz.
 Script: `spike.mjs` (lê `ARTESP_KEY` sem imprimi-la; grava corpo e cabeçalhos).
 Gasto: 2 das 12 requisições da hora.
 

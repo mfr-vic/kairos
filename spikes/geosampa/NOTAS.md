@@ -103,7 +103,7 @@ A fonte não tem endereço. Por isso a verificação foi assim: carreguei os 32 
 ## Problemas encontrados
 
 1. **Não há campo de endereço.** O `nm_distrito` está nulo em todas as linhas, então o único rótulo é `nm_subprefeitura`. Como provisório, `address` recebe a subprefeitura. Se for preciso um endereço legível, há duas saídas: geocodificação reversa (Nominatim, que é de outro spike e tem limite de 1 req/s) ou o polígono de distrito (`geoportal:distrito_municipal`).
-2. **O WFS só traz 2026.** Os metadados dizem que "Dados dos anos anteriores (desde 2013) permanecem disponíveis para download", mas o link para isso não aparece nos metadados. Não procurei além disso. Os anos anteriores, se o grupo quiser, ficam como pendência no portal geosampa.prefeitura.sp.gov.br.
+2. **O WFS só traz 2026.** Os metadados dizem que "Dados dos anos anteriores (desde 2013) permanecem disponíveis para download", mas o link para isso não aparece nos metadados. Não procurei além disso. Os anos anteriores, se forem necessários, ficam como pendência no portal geosampa.prefeitura.sp.gov.br.
 3. A caixa de `nm_subprefeitura` é inconsistente (`MP - SAO MIGUEL PAULISTA` e `MP - Sao Miguel Paulista`) e há um código fora do padrão (`G` em vez de `GU`). É preciso normalizar pela sigla antes do `' - '`.
 4. Há uma concentração em `MP - SAO MIGUEL PAULISTA`: 106 + 7 = 113 das 292 ocorrências. Isso foi medido, a causa não foi investigada.
 5. O `shp2pgsql` não está no container, e o `ogr2ogr` exige `docker run` da imagem GDAL. O caminho em Node puro com GeoJSON evitou os dois.
