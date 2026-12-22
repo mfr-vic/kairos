@@ -10,8 +10,6 @@ O resultado é um briefing com veredito (Favorável, Atenção, Aguardar ou Inde
 
 **Demonstração:** [Assista ao vídeo no YouTube](https://youtu.be/3u-hWAqDQU4)
 
-**Integrantes:** Guilherme Guedes, Gustavo Nascimento, Pablo Kayky e Victor Ribeiro.
-
 **Stack:** React Native com Expo (SDK 57), Node.js 24 com Fastify 5, PostgreSQL com PostGIS, tudo em TypeScript. O contrato entre app e API é definido com Zod.
 
 **Licença.** O código está sob licença MIT ([`LICENSE`](LICENSE)). Os dados não são cobertos por ela: cada fonte tem licença e termos próprios, e algumas restringem o uso comercial (ARTESP em CC BY-NC 4.0, Open-Meteo gratuita apenas para uso não comercial e TomTom em plano gratuito proprietário). Qualquer uso fora do contexto acadêmico exige rever todas elas. Detalhes em [Licenças e créditos dos dados](#licenças-e-créditos-dos-dados).
