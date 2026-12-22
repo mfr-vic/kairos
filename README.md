@@ -4,8 +4,6 @@
 
 Aplicativo Android para quem se desloca em São Paulo e quer saber se sai agora ou espera. Para cada trajeto cadastrado, um backend próprio consulta em paralelo clima, qualidade do ar, ônibus, Metrô e trens, trânsito e pontos históricos de alagamento, e devolve um veredito com os motivos, a fonte e a idade de cada dado.
 
-*Kairós* (καιρός) é "momento oportuno" em grego. O projeto é a atividade prática da disciplina de Sistemas Distribuídos e foi desenvolvido por Victor Ribeiro.
-
 ## Demonstração
 
 [![Vídeo de demonstração do Καιρός no YouTube](https://img.youtube.com/vi/3u-hWAqDQU4/hqdefault.jpg)](https://youtu.be/3u-hWAqDQU4)
@@ -116,5 +114,3 @@ npm run typecheck
 O Καιρός é a atividade prática supervisionada (APS) da disciplina de Sistemas Distribuídos. Ele não é um produto comercial e não tem suporte nem garantia de funcionamento. Os alertas são orientativos e não substituem a Defesa Civil (199), os Bombeiros (193) nem os avisos do INMET. O escopo se limita à cidade de São Paulo e a fontes gratuitas, que não exigem cartão de crédito.
 
 O código está sob a licença MIT ([LICENSE](LICENSE)). Os dados seguem a licença de cada fonte, e algumas restringem o uso comercial: ARTESP em CC BY-NC 4.0, Open-Meteo gratuita apenas para uso não comercial e TomTom em plano gratuito proprietário. Qualquer uso fora do contexto acadêmico exige rever todas elas. Os detalhes estão em [docs/data-sources.md](docs/data-sources.md#licenças-e-créditos-dos-dados).
-
-Desenvolvido por Victor Ribeiro ([@mfr-vic](https://github.com/mfr-vic)).
