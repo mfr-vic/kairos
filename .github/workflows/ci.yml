@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualidade:
+    name: Lint, typecheck e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      # O build vem primeiro: a API e o app importam o dist/ de @kairos/contracts.
+      - name: Build (contrato e API)
+        run: npm run build
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+
+  contrato:
+    name: Testes do contrato
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Testes
+        run: npm test -w packages/contracts
+
+  api:
+    name: Testes da API e cobertura
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Senha padrão de desenvolvimento do docker-compose.yml; o banco só existe durante o job.
+      DB_PASSWORD: kairos-dev-123
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Build do contrato
+        run: npm run build -w packages/contracts
+      - name: Subir PostGIS e Valkey
+        run: docker compose --profile sd-avancado up -d --wait db cache
+      - name: Aplicar migrations
+        run: npm run db:migrate -w apps/api
+      # Depende do WFS da prefeitura. Sem os pontos, os testes TC10 e TC11 se pulam sozinhos.
+      - name: Importar pontos de alagamento do GeoSampa
+        id: geosampa
+        continue-on-error: true
+        run: npm run db:import-geosampa -w apps/api
+      - name: Avisar que o GeoSampa não respondeu
+        if: steps.geosampa.outcome == 'failure'
+        run: echo "::warning::A importação do GeoSampa falhou; TC10 e TC11 foram pulados nesta execução."
+      - name: Testes com cobertura
+        run: npm run test:coverage -w apps/api
+      - name: Resumo da cobertura (mínimo de 70 % das linhas, RNF12)
+        run: |
+          node -e '
+            const t = require("./apps/api/coverage/coverage-summary.json").total;
+            const linha = (nome, m) => `| ${nome} | ${m.pct} % | ${m.covered} de ${m.total} |`;
+            require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+              "### Cobertura da API (rules e providers)",
+              "",
+              "| Métrica | Cobertura | Cobertos |",
+              "|---|---|---|",
+              linha("Linhas", t.lines),
+              linha("Instruções", t.statements),
+              linha("Funções", t.functions),
+              linha("Ramos", t.branches),
+              "",
+            ].join("\n"));
+            if (t.lines.pct < 70) {
+              console.error(`Cobertura de linhas em ${t.lines.pct} %, abaixo do mínimo de 70 %.`);
+              process.exit(1);
+            }
+          '
+      - name: Publicar relatório de cobertura
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cobertura-api
+          path: apps/api/coverage
+          if-no-files-found: ignore
+
+  app:
+    name: Testes do app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Build do contrato
+        run: npm run build -w packages/contracts
+      - name: Testes
+        run: npm test -w apps/mobile
