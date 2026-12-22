@@ -87,7 +87,7 @@ flood_points: 1 | geosampa:alagamento:1458 | 2026-04-01 | VP - VILA PRUDENTE | P
   1. apaga de `flood_points` as linhas com `source_id LIKE 'geosampa:alagamento:%'`;
   2. insere o lote novo;
   3. grava o hash.
-- Atenção: o WFS gera o arquivo na hora. Se a ordem das feições ou o `dt_carga` mudarem, o hash muda mesmo que os dados não tenham mudado. Nesse caso a reimportação substitui as linhas sem duplicar, porque usa delete e insert por prefixo. Para a T09 vale considerar um `UNIQUE (source_id)` em `flood_points`. Isso mudaria o schema, então fica para decisão do grupo e não foi feito aqui.
+- Atenção: o WFS gera o arquivo na hora. Se a ordem das feições ou o `dt_carga` mudarem, o hash muda mesmo que os dados não tenham mudado. Nesse caso a reimportação substitui as linhas sem duplicar, porque usa delete e insert por prefixo. Para a T09 vale considerar um `UNIQUE (source_id)` em `flood_points`. Isso mudaria o schema, então fica como decisão da T09 e não foi feito aqui.
 
 ## Ponto conhecido verificado
 
